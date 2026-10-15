@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Price } from "@/components/ui/Price";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { searchProducts } from "@/data/products";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 
 type Props = {
   onClose: () => void;
@@ -16,6 +17,8 @@ type Props = {
 export function SearchOverlay({ onClose, onNavigate }: Props) {
   const [query, setQuery] = useState("");
   const onCloseRef = useRef(onClose);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(panelRef, true);
   const results = searchProducts(query);
   const hasQuery = query.trim().length > 0;
 
@@ -36,6 +39,7 @@ export function SearchOverlay({ onClose, onNavigate }: Props) {
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 animate-fade-in bg-black/50" />
 
       <div
+        ref={panelRef}
         id="search-overlay"
         role="dialog"
         aria-modal="true"

@@ -26,7 +26,7 @@ const footerLink = "text-[13px] uppercase underline-offset-2 hover:underline";
 
 export function Footer() {
   return (
-    <footer className="bg-brand py-14 text-white md:py-20">
+    <footer className="bg-brand py-14 text-white md:py-20 [&_:focus-visible]:outline-white">
       <Container>
         <div className="grid grid-cols-1 gap-12 text-center md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-8 md:text-left">
           <div className="flex justify-center md:justify-start">

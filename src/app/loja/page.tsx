@@ -17,6 +17,7 @@ export default function ShopPage() {
           {products.length} modelos · tiragem limitada
         </p>
       </header>
+      <h2 className="sr-only">Produtos</h2>
       <div className="mx-auto grid max-w-[1024px] grid-cols-1 gap-12 md:grid-cols-2 md:gap-[90px]">
         {products.map((product, i) => (
           <ProductCard key={product.slug} product={product} preload={i < 2} />

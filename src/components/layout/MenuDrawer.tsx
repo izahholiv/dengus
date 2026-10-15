@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { cn } from "@/lib/cn";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 import { nav, site, whatsappLink } from "@/lib/site";
 import { Logo } from "./Logo";
 
@@ -25,6 +26,8 @@ type Props = {
 export function MenuDrawer({ open, onClose, onNavigate, pathname, cartCount }: Props) {
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const onCloseRef = useRef(onClose);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(panelRef, open);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -65,6 +68,7 @@ export function MenuDrawer({ open, onClose, onNavigate, pathname, cartCount }: P
       />
 
       <div
+        ref={panelRef}
         id="menu-drawer"
         role="dialog"
         aria-modal="true"

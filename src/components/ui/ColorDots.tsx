@@ -41,7 +41,7 @@ export function ColorDots({
           <span
             aria-hidden="true"
             className={cn(
-              "relative block overflow-hidden rounded-full border border-[#c8c8c8]",
+              "relative block overflow-hidden rounded-full border border-[#949494]",
               isSelected && "ring-1 ring-black ring-offset-2",
               isSoldOut && "opacity-35",
             )}
