@@ -22,12 +22,20 @@ export function SafeImage({ src, alt, className, fill, width, height, style, ...
   const current = sources[index];
 
   if (current === undefined) {
+    // Sem foto: retângulo cinza do mesmo tamanho (dimensões "auto" caem para width/height).
+    const box = fill
+      ? style
+      : {
+          ...style,
+          width: typeof style?.width === "number" ? style.width : Number(width) || undefined,
+          height: typeof style?.height === "number" ? style.height : Number(height) || undefined,
+        };
     return (
       <span
         role="img"
         aria-label={alt}
         className={cn("block bg-photo", fill && "absolute inset-0", className)}
-        style={fill ? style : { width: Number(width) || undefined, height: Number(height) || undefined, ...style }}
+        style={box}
       />
     );
   }

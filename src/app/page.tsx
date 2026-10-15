@@ -9,7 +9,7 @@ import { DataCheck } from "./DataCheck";
 // Styleguide temporário (Fase 1) — substituído pela home na Fase 4.
 export default function Home() {
   return (
-    <Container className="flex flex-col gap-8 py-12">
+    <Container className="flex flex-col gap-8 pt-28 pb-12">
       <h1 className="heading text-6xl">Dengus design system</h1>
       <p>Texto regular em Open Sans. <span className="text-muted">Texto secundário.</span></p>
       <div className="flex flex-wrap gap-4">

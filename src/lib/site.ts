@@ -1,4 +1,6 @@
 export const site = {
+  // TODO: trocar pelo domínio definitivo (usado nas URLs absolutas do Open Graph).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   name: "Dengus",
   manifesto: "Seja sem permissão",
   email: "denguscompany@gmail.com",
