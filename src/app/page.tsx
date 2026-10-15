@@ -4,6 +4,7 @@ import { ColorDots } from "@/components/ui/ColorDots";
 import { Container } from "@/components/ui/Container";
 import { Price } from "@/components/ui/Price";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { DataCheck } from "./DataCheck";
 
 // Styleguide temporário (Fase 1) — substituído pela home na Fase 4.
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
         ]}
         selected="preta"
       />
+      <DataCheck />
       <div className="relative aspect-[6/5] w-64 bg-photo">
         <SafeImage src={["/images/nao-existe.png"]} alt="Placeholder" fill className="object-contain" />
       </div>
