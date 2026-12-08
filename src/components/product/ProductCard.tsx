@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { ColorDots } from "@/components/ui/ColorDots";
 import { Price } from "@/components/ui/Price";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { colorStock, totalStock, type Product } from "@/types/product";
 
 type Props = {
@@ -22,14 +22,14 @@ export function ProductCard({ product, preload }: Props) {
 
   return (
     <article className="group flex flex-col">
-      <Link href={href} className="relative block aspect-[6/5] overflow-hidden bg-photo">
-        <SafeImage
+      <Link href={href} className="relative block aspect-square overflow-hidden bg-photo">
+        <Image
           src={color.image}
           alt={`${product.name} na cor ${color.label.toLowerCase()}`}
           fill
           preload={preload}
-          sizes="(min-width: 768px) 467px, 100vw"
-          className="object-contain transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-contain mix-blend-multiply transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
         />
         {soldOut ? (
           <Badge tone="black" className="absolute top-0 left-0">

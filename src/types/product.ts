@@ -1,13 +1,11 @@
 export type SizeCode = "P" | "M" | "G" | "GG";
 
-/** Um caminho de imagem, ou uma lista de alternativas tentadas em ordem. */
-export type ImageSource = string | readonly string[];
-
 export type ProductColor = {
   slug: string;
   label: string;
   swatch: string;
-  image: ImageSource;
+  /** Caminho da foto em public/, ex.: /images/001-preta.jpg */
+  image: string;
 };
 
 export type ProductVariant = {

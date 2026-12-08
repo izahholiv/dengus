@@ -1,11 +1,11 @@
 "use client";
 
 import { Search, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Price } from "@/components/ui/Price";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { searchProducts } from "@/data/products";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 
@@ -90,12 +90,12 @@ export function SearchOverlay({ onClose, onNavigate }: Props) {
                       className="group flex items-center gap-4 py-3"
                     >
                       <span className="relative block aspect-[6/5] w-20 shrink-0 bg-photo">
-                        <SafeImage
+                        <Image
                           src={product.colors[0].image}
                           alt=""
                           fill
                           sizes="80px"
-                          className="object-contain"
+                          className="object-contain mix-blend-multiply"
                         />
                       </span>
                       <span className="flex flex-col">

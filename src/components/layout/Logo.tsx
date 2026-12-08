@@ -1,5 +1,17 @@
-import { SafeImage } from "@/components/ui/SafeImage";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
+
+/*
+ * Arquivos do logo em public/images/. Quando logo.svg e logo-branco.svg forem
+ * adicionados, troque só os caminhos abaixo (o SVG fica nítido em qualquer tamanho).
+ */
+const sources = {
+  black: "/images/logo.png",
+  white: "/images/logo-branco.png",
+};
+
+/** Proporção real do arquivo (2977x1927). */
+const ratio = 1927 / 2977;
 
 type Props = {
   /** Altura em px (a largura acompanha a proporção da imagem)… */
@@ -13,17 +25,16 @@ type Props = {
 };
 
 export function Logo({ height, width, inverted, preload, className }: Props) {
-  // Proporção aproximada usada só para reservar espaço; o CSS respeita a proporção real.
-  const h = height ?? Math.round((width ?? 112) * 0.75);
-  const w = width ?? h * 2;
+  const w = width ?? Math.round((height ?? 56) / ratio);
+  const h = height ?? Math.round(w * ratio);
   return (
-    <SafeImage
-      src="/images/logo.png"
+    <Image
+      src={inverted ? sources.white : sources.black}
       alt="Dengus"
       width={w}
       height={h}
       preload={preload}
-      className={cn("max-w-full object-contain", inverted && "brightness-0 invert", className)}
+      className={cn("max-w-full object-contain", className)}
       style={width ? { width, height: "auto" } : { height, width: "auto" }}
     />
   );

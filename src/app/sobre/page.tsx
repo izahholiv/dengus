@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SafeImage } from "@/components/ui/SafeImage";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -14,13 +14,13 @@ export default function AboutPage() {
       <h1 className="heading mb-10 text-5xl md:mb-14 md:text-7xl">Sobre a Dengus</h1>
       <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-photo">
-          <SafeImage
-            src="/images/meio.png"
+          <Image
+            src="/images/meio.jpg"
             alt="Modelo vestindo a camiseta oversized preta da Dengus"
             fill
             preload
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover object-[center_top]"
           />
         </div>
         <div className="flex max-w-xl flex-col gap-5 text-base md:text-lg">

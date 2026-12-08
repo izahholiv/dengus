@@ -2,18 +2,17 @@ import type { Product, ProductVariant, SizeCode } from "@/types/product";
 
 /*
  * FOTOS DOS PRODUTOS (em public/images/)
- * Cada cor tenta primeiro a foto própria (ex.: 001-preta.png) e, se ela não
- * existir, usa a foto única do modelo (ex.: 001.png). Sem nenhuma das duas,
- * aparece um retângulo cinza. Para trocar uma foto, edite só os caminhos abaixo.
+ * Uma foto quadrada (1254x1254, fundo branco) por cor. Os nomes precisam bater
+ * exatamente com os arquivos: minúsculas e extensão .jpg.
  */
 const images = {
   "001": {
-    preta: ["/images/001-preta.png", "/images/001.png"],
-    branca: ["/images/001-branca.png", "/images/001.png"],
+    preta: "/images/001-preta.jpg",
+    branca: "/images/001-branca.jpg",
   },
   "002": {
-    preta: ["/images/002-preta.png", "/images/002.png"],
-    branca: ["/images/002-branca.png", "/images/002.png"],
+    preta: "/images/002-preta.jpg",
+    branca: "/images/002-branca.jpg",
   },
 } as const;
 

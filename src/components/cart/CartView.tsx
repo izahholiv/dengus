@@ -1,11 +1,11 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { selectSubtotal, useCart, useMounted, type CartLine } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 import { buildOrderMessage } from "@/lib/order";
@@ -99,7 +99,7 @@ export function CartView() {
               href={`/produto/${line.slug}?cor=${line.color}`}
               className="relative block aspect-[6/5] w-24 shrink-0 self-start bg-photo md:w-36"
             >
-              <SafeImage src={line.image} alt={`${line.name} na cor ${line.colorLabel.toLowerCase()}`} fill sizes="144px" className="object-contain" />
+              <Image src={line.image} alt={`${line.name} na cor ${line.colorLabel.toLowerCase()}`} fill sizes="144px" className="object-contain mix-blend-multiply" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">

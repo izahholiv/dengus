@@ -16,14 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/produto/[slug]">)
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Produto não encontrado" };
-  const image = product.colors[0].image;
   return {
     title: product.name,
     description: product.description,
     openGraph: {
       title: product.name,
       description: product.description,
-      images: [typeof image === "string" ? image : image[image.length - 1]],
+      images: [product.colors[0].image],
     },
   };
 }

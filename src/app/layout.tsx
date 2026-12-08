@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.manifesto}`,
     description,
-    images: [{ url: "/images/gemeas.png", alt: "Drop 1 da Dengus" }],
+    images: [{ url: "/images/logo.png", alt: "Logo da Dengus" }],
   },
 };
 

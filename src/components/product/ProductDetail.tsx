@@ -1,13 +1,13 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ColorDots } from "@/components/ui/ColorDots";
 import { Price } from "@/components/ui/Price";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { useCart, useMounted, lineId } from "@/lib/cart-store";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
@@ -116,13 +116,13 @@ export function ProductDetail({ product, initialColor }: Props) {
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
       <div className="relative aspect-square w-full self-start bg-photo md:sticky md:top-[96px]">
-        <SafeImage
+        <Image
           src={color.image}
           alt={`${product.name} na cor ${color.label.toLowerCase()}`}
           fill
           preload
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-contain"
+          className="object-contain mix-blend-multiply"
         />
       </div>
 

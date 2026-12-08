@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { Container } from "@/components/ui/Container";
 
 const titleSize = "text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.04em] uppercase";
@@ -16,13 +16,13 @@ function Rise({ step, className, children }: { step: number; className?: string;
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative h-[560px] overflow-hidden bg-photo md:h-[640px]">
-      <SafeImage
-        src="/images/gemeas.png"
-        alt="Duas modelos vestindo a camiseta oversized preta da Dengus"
+      <Image
+        src="/images/gemeas.jpg"
+        alt="Gêmeas vestindo a camiseta oversized preta da Dengus"
         fill
         preload
         sizes="100vw"
-        className="object-cover object-right"
+        className="object-cover object-[right_center]"
       />
       {/* Gradiente escuro leve no mobile, atrás do texto */}
       <div
