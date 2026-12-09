@@ -106,7 +106,7 @@ export function MenuDrawer({ open, onClose, onNavigate, pathname, cartCount }: P
                   onClick={onNavigate}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "heading block py-5 text-[28px] transition-colors hover:text-brand",
+                    "heading block py-4 text-xl transition-colors hover:text-brand",
                     isActive(item.href) ? "text-brand" : "text-black",
                   )}
                 >

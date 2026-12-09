@@ -77,12 +77,15 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "dengus-cart",
-      version: 2,
+      version: 3,
       // Versão 1 guardava caminhos .png que não existem mais: refaz a foto de cada linha a partir dos produtos.
+      // Versão 2 podia ter o tamanho GG, que saiu de linha: descarta linhas com tamanho que não existe mais.
       migrate: (persisted) => {
         const state = persisted as { lines?: CartLine[] };
         const lines = (state.lines ?? []).flatMap((line) => {
-          const image = getProduct(line.slug)?.colors.find((c) => c.slug === line.color)?.image;
+          const product = getProduct(line.slug);
+          if (!product?.sizes.includes(line.size)) return [];
+          const image = product.colors.find((c) => c.slug === line.color)?.image;
           return image ? [{ ...line, image }] : [];
         });
         return { ...state, lines } as CartState;

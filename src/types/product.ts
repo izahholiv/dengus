@@ -1,11 +1,13 @@
-export type SizeCode = "P" | "M" | "G" | "GG";
+export type SizeCode = "P" | "M" | "G";
 
 export type ProductColor = {
   slug: string;
   label: string;
   swatch: string;
-  /** Caminho da foto em public/, ex.: /images/001-preta.jpg */
+  /** Caminho da foto em public/, ex.: /images/001-preta.webp */
   image: string;
+  /** Foto das costas (opcional). */
+  backImage?: string;
 };
 
 export type ProductVariant = {

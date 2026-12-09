@@ -13,15 +13,14 @@ export const site = {
     handle: "@dengusco",
   },
   tiktok: {
-    // TODO: trocar pela URL do perfil da Dengus no TikTok.
-    url: "https://www.tiktok.com/",
-    handle: "TikTok",
+    url: "https://www.tiktok.com/@dengusco?_r=1&_t=ZS-9C4LyrOY3i4",
+    handle: "@dengusco",
   },
   hours: "Segunda à sexta, 08h - 18h",
   promo: {
-    freeShippingCents: 49900,
-    installments: 2,
-    firstPurchase: "10% OFF na primeira compra",
+    freeShippingCents: 38700,
+    installments: 3,
+    firstPurchase: "5% OFF na primeira compra",
   },
 } as const;
 
@@ -31,11 +30,8 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  { label: "Início", href: "/" },
-  { label: "Loja", href: "/loja" },
-  { label: "Drop 1", href: "/#drop" },
-  { label: "Sobre", href: "/sobre" },
-  { label: "Contato", href: "/contato" },
+  // Por enquanto só vendemos camisetas. Quando entrarem novas categorias, adicione aqui.
+  { label: "Camisetas", href: "/loja" },
 ];
 
 /** Monta o link do WhatsApp da Dengus com a mensagem já preenchida. */

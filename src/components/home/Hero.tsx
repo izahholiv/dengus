@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { site } from "@/lib/site";
 
-const titleSize = "text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.04em] uppercase";
+const titleSize = "text-[clamp(2.5rem,7.5vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.04em] uppercase";
 
 /** Linhas que sobem com fade, em cascata. */
 function Rise({ step, className, children }: { step: number; className?: string; children: React.ReactNode }) {
@@ -38,9 +39,9 @@ export function Hero() {
         </h1>
         <Rise
           step={3}
-          className="mt-5 text-[clamp(1.5rem,4.5vw,3.4rem)] leading-none font-bold tracking-[-0.05em] text-black uppercase md:mt-8"
+          className="mt-5 text-[clamp(1.25rem,3.75vw,2.75rem)] leading-none font-bold tracking-[-0.05em] text-black uppercase md:mt-8"
         >
-          10% OFF na primeira compra
+          {site.promo.firstPurchase}
         </Rise>
         <Rise step={4} className="mt-6 md:mt-10">
           <Link

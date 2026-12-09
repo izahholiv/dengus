@@ -7,9 +7,9 @@ import { Logo } from "./Logo";
 
 const institutional = [
   { label: "Quem somos", href: "/sobre" },
-  { label: "Como comprar", href: "/contato#como-comprar" },
+  { label: "Como comprar", href: "/como-comprar" },
   { label: "Política de privacidade", href: "/privacidade" },
-  { label: "Troca e devoluções", href: "/contato#trocas" },
+  { label: "Trocas e devoluções", href: "/trocas-e-devolucoes" },
   { label: "Sua conta", href: "/conta" },
   { label: "Pedidos", href: "/conta" },
 ];
@@ -31,7 +31,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 text-center md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-8 md:text-left">
           <div className="flex justify-center md:justify-start">
             <Link href="/" aria-label="Dengus — página inicial" className="block">
-              <Logo width={220} inverted />
+              <Logo width={300} inverted />
             </Link>
           </div>
 
@@ -69,7 +69,7 @@ export function Footer() {
                   href={site.tiktok.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="TikTok da Dengus"
+                  aria-label={`TikTok da Dengus (${site.tiktok.handle})`}
                   className="block transition-opacity hover:opacity-80"
                 >
                   <TikTokIcon size={24} />

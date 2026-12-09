@@ -18,7 +18,6 @@ const measurements: Record<SizeCode, { width: string; length: string }> = {
   P: { width: "—", length: "—" },
   M: { width: "—", length: "—" },
   G: { width: "—", length: "—" },
-  GG: { width: "—", length: "—" },
 };
 
 type Props = {
@@ -52,6 +51,7 @@ function Accordion({ title, children, defaultOpen }: { title: string; children: 
 export function ProductDetail({ product, initialColor }: Props) {
   const [colorSlug, setColorSlug] = useState(() => pickInitialColor(product, initialColor));
   const [size, setSize] = useState<SizeCode | null>(null);
+  const [view, setView] = useState<"front" | "back">("front");
   const [justAdded, setJustAdded] = useState(false);
   const [addedOnce, setAddedOnce] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -115,15 +115,41 @@ export function ProductDetail({ product, initialColor }: Props) {
 
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
-      <div className="relative aspect-square w-full self-start bg-photo md:sticky md:top-[96px]">
-        <Image
-          src={color.image}
-          alt={`${product.name} na cor ${color.label.toLowerCase()}`}
-          fill
-          preload
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-contain mix-blend-multiply"
-        />
+      <div className="self-start md:sticky md:top-[96px]">
+        <div className="relative aspect-square w-full bg-photo">
+          <Image
+            src={view === "back" && color.backImage ? color.backImage : color.image}
+            alt={`${product.name} na cor ${color.label.toLowerCase()}, ${view === "back" && color.backImage ? "costas" : "frente"}`}
+            fill
+            preload
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-contain mix-blend-multiply"
+          />
+        </div>
+        {color.backImage && (
+          <div role="group" aria-label="Fotos do produto" className="mt-3 flex gap-2">
+            {(
+              [
+                ["front", color.image, "Frente"],
+                ["back", color.backImage, "Costas"],
+              ] as const
+            ).map(([key, src, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={view === key}
+                aria-label={`Ver ${label.toLowerCase()}`}
+                onClick={() => setView(key)}
+                className={cn(
+                  "relative h-20 w-20 cursor-pointer border bg-photo transition-colors",
+                  view === key ? "border-black" : "border-line hover:border-black",
+                )}
+              >
+                <Image src={src} alt="" fill sizes="80px" className="object-contain mix-blend-multiply" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-col">

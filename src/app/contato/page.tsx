@@ -7,22 +7,11 @@ import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Fale com a Dengus por e-mail, WhatsApp ou Instagram. Veja como comprar e a política de trocas.",
+  description: "Fale com a Dengus por e-mail, WhatsApp ou Instagram. Tire suas dúvidas sobre prazo, pagamento e tamanhos.",
 };
-
-const steps = [
-  { title: "Escolha a peça", text: "Navegue pelo Drop 1 e escolha o modelo, a cor e o tamanho." },
-  { title: "Adicione à sacola", text: "Coloque na sacola quantas peças quiser, respeitando o estoque." },
-  { title: "Finalize pelo WhatsApp", text: "Na sacola, toque em finalizar: o pedido chega pronto na nossa conversa." },
-  { title: "Combine frete e pagamento", text: "A gente calcula o frete, confirma o prazo e envia as formas de pagamento." },
-];
 
 // TODO: revisar os textos do FAQ (rascunho).
 const faq = [
-  {
-    q: "Trocas e devoluções",
-    a: "Primeira troca grátis em até 7 dias após o recebimento. A peça precisa estar sem uso, com etiqueta. Para devoluções, fale com a gente no WhatsApp em até 7 dias (direito de arrependimento).",
-  },
   {
     q: "Prazo de entrega",
     a: "O prazo depende do seu CEP e é combinado no WhatsApp após o pedido. Postamos em até 2 dias úteis após a confirmação do pagamento.",
@@ -84,26 +73,9 @@ export default function ContactPage() {
         </ContactCard>
       </div>
 
-      <section id="como-comprar" aria-labelledby="como-comprar-title" className="scroll-mt-24 pt-16 md:pt-24">
-        <h2 id="como-comprar-title" className="heading mb-8 text-3xl md:text-5xl">
-          Como comprar
-        </h2>
-        <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-2 border-t-2 border-black pt-4">
-              <span className="heading text-5xl text-brand" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3 className="font-bold uppercase">{step.title}</h3>
-              <p className="text-[15px] text-muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="trocas" aria-labelledby="trocas-title" className="scroll-mt-24 pt-16 md:pt-24">
-        <h2 id="trocas-title" className="heading mb-8 text-3xl md:text-5xl">
-          Trocas e dúvidas
+      <section id="duvidas" aria-labelledby="duvidas-title" className="scroll-mt-24 pt-16 md:pt-24">
+        <h2 id="duvidas-title" className="heading mb-8 text-3xl md:text-5xl">
+          Dúvidas frequentes
         </h2>
         <div className="max-w-3xl border-t border-line">
           {faq.map((item, i) => (
