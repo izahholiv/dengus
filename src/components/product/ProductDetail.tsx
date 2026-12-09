@@ -13,11 +13,11 @@ import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 import { colorStock, variantStock, type Product, type SizeCode } from "@/types/product";
 
-// TODO: preencher as medidas reais (cm) de cada tamanho.
+// Medidas da peça (cm).
 const measurements: Record<SizeCode, { width: string; length: string }> = {
-  P: { width: "—", length: "—" },
-  M: { width: "—", length: "—" },
-  G: { width: "—", length: "—" },
+  P: { width: "54", length: "70" },
+  M: { width: "58", length: "74" },
+  G: { width: "62", length: "78" },
 };
 
 type Props = {
@@ -269,7 +269,12 @@ export function ProductDetail({ product, initialColor }: Props) {
             <p className="mt-3 text-xs text-muted">Medidas da peça aberta, sobre uma superfície plana.</p>
           </Accordion>
           <Accordion title="Trocas">
-            <p>Primeira troca grátis em até 7 dias. Fale com a gente no WhatsApp.</p>
+            <p>
+              Para trocas e devoluções, entre em contato conosco por WhatsApp ou e-mail.{" "}
+              <Link href="/trocas-e-devolucoes" className="underline underline-offset-4 hover:text-brand">
+                Ver contatos
+              </Link>
+            </p>
           </Accordion>
         </div>
       </div>

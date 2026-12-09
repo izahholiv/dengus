@@ -5,7 +5,8 @@ import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Sobre",
-  description: "Dengus nasceu de uma ideia simples: você não precisa de permissão pra ser quem é.",
+  description:
+    "A Dengus une qualidade e criatividade, transformando ideias em peças que carregam identidade e personalidade.",
 };
 
 export default function AboutPage() {
@@ -24,13 +25,22 @@ export default function AboutPage() {
           />
         </div>
         <div className="flex max-w-xl flex-col gap-5 text-base md:text-lg">
-          <p className="heading text-3xl md:text-4xl">A gente não pediu autorização pra existir.</p>
           <p>
-            Dengus nasceu de uma ideia simples: você não precisa de permissão pra ser quem é. Nem pra se vestir do
-            jeito que quer. Cada drop é uma tiragem limitada, pensada no detalhe, feita pra durar e pra andar com
-            você, não pra ficar guardada.
+            Criada por um jovem paulista, a Dengus nasceu muito antes de chegar ao mundo, em outubro de 2026. São
+            ideias que existiam há tempos e que, finalmente, encontraram sua forma de se expressar por meio da moda.
           </p>
-          <p className="font-bold">Sem pose, sem grito. Só atitude no tom certo.</p>
+          <p>
+            A Dengus surge com o propósito de unir qualidade e criatividade, transformando ideias em peças que
+            carregam identidade e personalidade.
+          </p>
+          <p>
+            Acreditamos que cada pessoa tem uma história única para contar. Assim como construímos a nossa, queremos
+            que cada um tenha a liberdade de construir a sua, expressando quem é através daquilo que veste, sem pedir
+            permissão para existir.
+          </p>
+          <p className="heading text-3xl md:text-4xl">
+            Seja você. Seja sem permissão. Seja Dengus.
+          </p>
           <div className="mt-4">
             <Button href="/loja">Ver o Drop 1</Button>
           </div>

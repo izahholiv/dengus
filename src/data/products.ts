@@ -28,13 +28,10 @@ const swatches = {
   branca: "#F1F1F1",
 };
 
-const details = [
-  "Composição: 100% algodão penteado (fio 30.1), 185 g/m².",
-  "Modelagem oversized, unissex.",
-  "Estampa em silk de alta durabilidade.",
-  "Cuidados: lave do avesso, com água fria, sem alvejante. Seque à sombra.",
-  "Tiragem limitada do Drop 1: quando acabar, não volta igual.",
-];
+/** Detalhes iguais nos dois modelos; só a estampa muda. */
+function detailsWith(print: string) {
+  return ["100% algodão", "Modelagem oversized", print, "Peças limitadas do Drop 01"];
+}
 
 /** Monta as variantes a partir de { cor: [P, M, G] }. */
 function stockTable(table: Record<string, [number, number, number]>): ProductVariant[] {
@@ -50,8 +47,8 @@ export const products: Product[] = [
     priceCents: 12900,
     badge: "100% ALGODÃO",
     description:
-      "A 001 é a peça-manifesto do primeiro drop da Dengus: o lettering em tamanho grande ocupando o peito, sem pedir licença. Malha 100% algodão penteado, gramatura média, caimento oversized e toque encorpado que segura a forma lavagem após lavagem.",
-    details,
+      "A Camisa 001 marca o início da nossa história, representando a primeira ideia que ganhou forma e se transformou em algo maior. Confeccionada em tecido 100% algodão, com modelagem oversized para um caimento mais amplo e confortável, a peça conta com estampa em silk, que proporciona maior durabilidade.",
+    details: detailsWith("Estampa em silk"),
     sizes,
     colors: [
       { slug: "preta", label: "Preta", swatch: swatches.preta, image: images["001"].preta, backImage: backImages.preta },
@@ -68,8 +65,8 @@ export const products: Product[] = [
     priceCents: 12900,
     badge: "100% ALGODÃO",
     description:
-      "A 002 é a versão discreta do recado: o lettering da Dengus em tamanho pequeno no peito, pra quem prefere que a atitude apareça no detalhe. Mesma malha 100% algodão e mesmo caimento oversized da 001.",
-    details,
+      "A Camisa 002 aposta nos detalhes. Confeccionada em tecido 100% algodão, com modelagem oversized que proporciona um caimento amplo e confortável, a peça apresenta uma estampa bordada em tamanho reduzido, que agrega personalidade e acabamento.",
+    details: detailsWith("Estampa bordada"),
     sizes,
     colors: [
       { slug: "preta", label: "Preta", swatch: swatches.preta, image: images["002"].preta, backImage: backImages.preta },

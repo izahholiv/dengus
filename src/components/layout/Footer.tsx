@@ -8,7 +8,6 @@ import { Logo } from "./Logo";
 const institutional = [
   { label: "Quem somos", href: "/sobre" },
   { label: "Como comprar", href: "/como-comprar" },
-  { label: "Política de privacidade", href: "/privacidade" },
   { label: "Trocas e devoluções", href: "/trocas-e-devolucoes" },
   { label: "Sua conta", href: "/conta" },
   { label: "Pedidos", href: "/conta" },
