@@ -13,12 +13,7 @@ import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 import { colorStock, variantStock, type Product, type SizeCode } from "@/types/product";
 
-// Medidas da peça (cm).
-const measurements: Record<SizeCode, { width: string; length: string }> = {
-  P: { width: "54", length: "70" },
-  M: { width: "58", length: "74" },
-  G: { width: "62", length: "78" },
-};
+const cm = (v: number | null) => (v === null ? "—" : v.toLocaleString("pt-BR"));
 
 type Props = {
   product: Product;
@@ -246,6 +241,7 @@ export function ProductDetail({ product, initialColor }: Props) {
               ))}
             </ul>
           </Accordion>
+{product.sizeChart.some((m) => m.widthCm !== null || m.lengthCm !== null) && (
           <Accordion title="Tabela de medidas">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Medidas em centímetros</caption>
@@ -257,17 +253,18 @@ export function ProductDetail({ product, initialColor }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {product.sizes.map((s) => (
-                  <tr key={s} className="border-b border-line last:border-b-0">
-                    <th scope="row" className="py-2 font-bold">{s}</th>
-                    <td className="py-2">{measurements[s].width}</td>
-                    <td className="py-2">{measurements[s].length}</td>
+                {product.sizeChart.map((m) => (
+                  <tr key={m.size} className="border-b border-line last:border-b-0">
+                    <th scope="row" className="py-2 font-bold">{m.size}</th>
+                    <td className="py-2">{cm(m.widthCm)}</td>
+                    <td className="py-2">{cm(m.lengthCm)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className="mt-3 text-xs text-muted">Medidas da peça aberta, sobre uma superfície plana.</p>
           </Accordion>
+          )}
           <Accordion title="Trocas">
             <p>
               Para trocas e devoluções, entre em contato conosco por WhatsApp ou e-mail.{" "}

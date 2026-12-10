@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { getProduct } from "@/data/products";
 import type { SizeCode } from "@/types/product";
 
 export type CartLine = {
@@ -77,19 +76,10 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "dengus-cart",
-      version: 3,
-      // Versão 1 guardava caminhos .png que não existem mais: refaz a foto de cada linha a partir dos produtos.
-      // Versão 2 podia ter o tamanho GG, que saiu de linha: descarta linhas com tamanho que não existe mais.
-      migrate: (persisted) => {
-        const state = persisted as { lines?: CartLine[] };
-        const lines = (state.lines ?? []).flatMap((line) => {
-          const product = getProduct(line.slug);
-          if (!product?.sizes.includes(line.size)) return [];
-          const image = product.colors.find((c) => c.slug === line.color)?.image;
-          return image ? [{ ...line, image }] : [];
-        });
-        return { ...state, lines } as CartState;
-      },
+      version: 4,
+      // Versões antigas guardavam fotos e tamanhos que não existem mais (o catálogo agora vem do banco):
+      // a sacola salva nesses formatos é esvaziada.
+      migrate: (persisted) => ({ ...(persisted as object), lines: [] }) as unknown as CartState,
     },
   ),
 );

@@ -2,9 +2,10 @@ import { Hero } from "@/components/home/Hero";
 import { Lookbook } from "@/components/home/Lookbook";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { ProductCard } from "@/components/product/ProductCard";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/catalog";
 
-export default function Home() {
+export default async function Home() {
+  const products = await getProducts();
   return (
     <>
       <Hero />

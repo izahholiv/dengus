@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Price } from "@/components/ui/Price";
-import { searchProducts } from "@/data/products";
+import { searchByName, type SearchItem } from "@/lib/search";
 import { useFocusTrap } from "@/lib/use-focus-trap";
 
 type Props = {
@@ -19,12 +19,25 @@ export function SearchOverlay({ onClose, onNavigate }: Props) {
   const onCloseRef = useRef(onClose);
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusTrap(panelRef, true);
-  const results = searchProducts(query);
+  const [catalog, setCatalog] = useState<SearchItem[] | null>(null);
+  const results = searchByName(catalog ?? [], query);
   const hasQuery = query.trim().length > 0;
 
   useEffect(() => {
     onCloseRef.current = onClose;
   });
+
+  // Carrega a lista de produtos quando a busca abre.
+  useEffect(() => {
+    let active = true;
+    fetch("/api/produtos")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((items: SearchItem[]) => active && setCatalog(items))
+      .catch(() => active && setCatalog([]));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -77,7 +90,8 @@ export function SearchOverlay({ onClose, onNavigate }: Props) {
           </form>
 
           <div aria-live="polite" className="py-2 empty:py-0">
-            {hasQuery && results.length === 0 && (
+            {hasQuery && catalog === null && <p className="py-6 text-muted">Buscando…</p>}
+            {hasQuery && catalog !== null && results.length === 0 && (
               <p className="py-6 text-muted">Nada encontrado para &lsquo;{query.trim()}&rsquo;</p>
             )}
             {results.length > 0 && (
@@ -91,7 +105,7 @@ export function SearchOverlay({ onClose, onNavigate }: Props) {
                     >
                       <span className="relative block aspect-[6/5] w-20 shrink-0 bg-photo">
                         <Image
-                          src={product.colors[0].image}
+                          src={product.image}
                           alt=""
                           fill
                           sizes="80px"

@@ -6,15 +6,15 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductDetail } from "@/components/product/ProductDetail";
 import { ProductDetailFromUrl } from "@/components/product/ProductDetailFromUrl";
 import { Container } from "@/components/ui/Container";
-import { getAllProductSlugs, getProduct, products } from "@/data/products";
+import { getProduct, getProductSlugs, getProducts } from "@/lib/catalog";
 
-export function generateStaticParams() {
-  return getAllProductSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getProductSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/produto/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) return { title: "Produto não encontrado" };
   return {
     title: product.name,
@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: PageProps<"/produto/[slug]">)
 
 export default async function ProductPage({ params }: PageProps<"/produto/[slug]">) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) notFound();
 
-  const related = products.filter((p) => p.slug !== product.slug);
+  const related = (await getProducts()).filter((p) => p.slug !== product.slug);
 
   return (
     <>
