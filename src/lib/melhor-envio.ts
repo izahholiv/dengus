@@ -121,6 +121,16 @@ type ServiceRow = {
   error?: string;
 };
 
+/** Com um serviço só, o Melhor Envio devolve o objeto direto, em vez de uma lista. */
+function toServices(data: unknown): ServiceRow[] {
+  if (Array.isArray(data)) return data as ServiceRow[];
+  if (data && typeof data === "object") {
+    const rows = "id" in data ? [data] : Object.values(data).filter((v) => v && typeof v === "object" && "id" in v);
+    if (rows.length > 0) return rows as ServiceRow[];
+  }
+  throw new Error("Resposta inesperada na cotação do Melhor Envio");
+}
+
 /** Cota o frete para um CEP (8 dígitos). Retorna da opção mais barata para a mais cara. */
 export async function quoteShipping(cep: string, items: QuoteItem[]): Promise<ShippingOption[]> {
   const { baseUrl, userAgent } = config();
@@ -145,11 +155,14 @@ export async function quoteShipping(cep: string, items: QuoteItem[]): Promise<Sh
     cache: "no-store",
     signal: AbortSignal.timeout(15_000),
   });
+  if (res.status === 422) {
+    const { errors } = (await res.json().catch(() => ({}))) as { errors?: Record<string, unknown> };
+    // CEP que não existe: sem opções, e a tela pede para conferir os números.
+    if (errors?.postal_code) return [];
+  }
   if (!res.ok) throw new Error(`Erro na cotação do Melhor Envio (HTTP ${res.status})`);
 
-  const services = (await res.json()) as ServiceRow[];
-  if (!Array.isArray(services)) throw new Error("Resposta inesperada na cotação do Melhor Envio");
-  return services
+  return toServices(await res.json())
     .filter((s) => !s.error && Number(s.custom_price) > 0 && Number.isFinite(Number(s.custom_delivery_time)))
     .map((s) => ({
       id: s.id,

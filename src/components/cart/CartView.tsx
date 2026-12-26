@@ -3,14 +3,12 @@
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 import { ShippingQuote } from "@/components/cart/ShippingQuote";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
 import { selectSubtotal, useCart, useMounted, type CartLine } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
-import { buildOrderMessage } from "@/lib/order";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 function QuantityControl({ line }: { line: CartLine }) {
   const setQty = useCart((s) => s.setQty);
@@ -147,20 +145,13 @@ export function CartView() {
             em até {site.promo.installments}x sem juros
             {subtotal > 0 && ` de ${formatPrice(Math.round(subtotal / site.promo.installments))}`}
           </p>
-          <Button
-            href={whatsappLink(buildOrderMessage(lines))}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="lg"
-            fullWidth
-            className="h-auto py-4 text-center"
-          >
-            <WhatsAppIcon size={20} /> Finalizar pedido pelo WhatsApp
+          <Button href="/finalizar" size="lg" fullWidth>
+            Finalizar compra
           </Button>
           <Button href="/loja" variant="secondary" fullWidth>
             Continuar comprando
           </Button>
-          <p className="text-xs text-muted">O frete escolhido é confirmado com você no WhatsApp.</p>
+          <p className="text-xs text-muted">Você escolhe a entrega e aplica o cupom na próxima etapa.</p>
         </div>
       </aside>
     </div>

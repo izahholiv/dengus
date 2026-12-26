@@ -72,7 +72,7 @@ export function ShippingQuote({ lines }: { lines: CartLine[] }) {
       <div aria-live="polite" className="text-sm">
         {loading && <p className="text-muted">Calculando…</p>}
         {!loading && current?.error && <p className="text-brand">{current.error}</p>}
-        {!loading && current?.options?.length === 0 && <p>Nenhuma entrega disponível para este CEP.</p>}
+        {!loading && current?.options?.length === 0 && <p>Nenhuma entrega disponível para este CEP. Confira os números.</p>}
         {!loading && current?.options && current.options.length > 0 && (
           <ul className="flex flex-col gap-2">
             {current.options.map((o) => (

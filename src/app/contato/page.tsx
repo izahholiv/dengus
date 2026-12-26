@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "Prazo de entrega",
-    a: "O prazo depende do seu CEP e é combinado no WhatsApp após o pedido. Postamos em até 2 dias úteis após a confirmação do pagamento.",
+    a: "O prazo depende do seu CEP e da opção de entrega: calcule na sacola antes de comprar. Postamos em até 2 dias úteis após a confirmação do pagamento.",
   },
   {
     q: "Formas de pagamento",
-    a: `Pix, cartão de crédito (Elo, Visa e Mastercard) em até ${site.promo.installments}x sem juros. Os dados de pagamento são enviados no WhatsApp.`,
+    a: `Pix ou cartão de crédito em até ${site.promo.installments}x sem juros. O pagamento é feito no ambiente seguro do Mercado Pago.`,
   },
   {
     q: "Tamanhos",

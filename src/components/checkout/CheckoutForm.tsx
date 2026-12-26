@@ -23,6 +23,21 @@ const maskPhone = (v: string) => {
 
 const legend = "heading mb-5 text-xl";
 
+const ADDRESS_FIELDS = ["street", "district", "city", "state"] as const;
+type Address = Record<(typeof ADDRESS_FIELDS)[number], string>;
+
+/** Endereço do CEP pelo ViaCEP (serviço público). null se não achar: a pessoa digita à mão. */
+async function findAddress(cep: string): Promise<Address | null> {
+  try {
+    const res = await fetch(`https://viacep.com.br/ws/${onlyDigits(cep)}/json/`, { signal: AbortSignal.timeout(6_000) });
+    const data = (await res.json()) as { erro?: unknown; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
+    if (!res.ok || data.erro) return null;
+    return { street: data.logradouro ?? "", district: data.bairro ?? "", city: data.localidade ?? "", state: data.uf ?? "" };
+  } catch {
+    return null;
+  }
+}
+
 type Quote = { options: ShippingOption[]; subtotalCents: number };
 
 export function CheckoutForm({ name, email }: { name: string; email: string }) {
@@ -45,6 +60,8 @@ export function CheckoutForm({ name, email }: { name: string; email: string }) {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const lastQuote = useRef(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const lastAddress = useRef<Address | null>(null);
 
   // Voltar do Mercado Pago pelo navegador traz a página como estava: libera o botão de novo.
   useEffect(() => {
@@ -71,6 +88,20 @@ export function CheckoutForm({ name, email }: { name: string; email: string }) {
   const discount = coupon ? discountCents(subtotal, coupon.percent) : 0;
   const shipping = quote?.options.find((o) => o.id === shippingId) ?? null;
   const total = subtotal - discount + (shipping?.priceCents ?? 0);
+
+  async function fillAddress(value: string) {
+    if (onlyDigits(value).length !== 8) return;
+    const address = (await findAddress(value)) ?? { street: "", district: "", city: "", state: "" };
+    const form = formRef.current;
+    // Ignora a resposta se o CEP mudou enquanto ela não chegava.
+    if (!form || new FormData(form).get("cep") !== value) return;
+    for (const name of ADDRESS_FIELDS) {
+      const field = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+      // CEP não encontrado, ou único da cidade (sem rua): apaga só o que nós preenchemos, nunca o que a pessoa digitou.
+      if (address[name] || field.value === lastAddress.current?.[name]) field.value = address[name];
+    }
+    lastAddress.current = address;
+  }
 
   async function loadQuote(value: string) {
     const request = ++lastQuote.current;
@@ -165,7 +196,7 @@ export function CheckoutForm({ name, email }: { name: string; email: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px] lg:gap-16">
+    <form ref={formRef} onSubmit={onSubmit} className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px] lg:gap-16">
       <div className="flex flex-col gap-10">
         <fieldset>
           <legend className={legend}>Seus dados</legend>
@@ -191,6 +222,7 @@ export function CheckoutForm({ name, email }: { name: string; email: string }) {
                 if (next === cep) return;
                 setCep(next);
                 void loadQuote(next);
+                void fillAddress(next);
               }}
               required
               placeholder="00000-000"

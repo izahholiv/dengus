@@ -228,7 +228,7 @@ export function ProductDetail({ product, initialColor }: Props) {
           </Link>
         )}
 
-        <p className="mt-4 text-xs text-muted">Frete e prazo combinados no WhatsApp após o pedido.</p>
+        <p className="mt-4 text-xs text-muted">Calcule o frete e o prazo na sacola.</p>
 
         <div className="mt-8 border-t border-line">
           <Accordion title="Descrição" defaultOpen>

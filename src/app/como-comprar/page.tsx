@@ -4,14 +4,14 @@ import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Como comprar",
-  description: "Passo a passo para comprar na Dengus: escolha a peça, monte a sacola e finalize pelo WhatsApp.",
+  description: "Passo a passo para comprar na Dengus: escolha a peça, monte a sacola e pague com Pix ou cartão.",
 };
 
 const steps = [
   { title: "Escolha a peça", text: "Navegue pelo Drop 1 e escolha o modelo, a cor e o tamanho." },
   { title: "Adicione à sacola", text: "Coloque na sacola quantas peças quiser, respeitando o estoque." },
-  { title: "Finalize pelo WhatsApp", text: "Na sacola, toque em finalizar: o pedido chega pronto na nossa conversa." },
-  { title: "Combine frete e pagamento", text: "A gente calcula o frete, confirma o prazo e envia as formas de pagamento." },
+  { title: "Escolha a entrega", text: "Informe o CEP e escolha a opção de frete. Se tiver um cupom, aplique aqui." },
+  { title: "Pague com Pix ou cartão", text: "O pagamento é feito no Mercado Pago. Confirmado, postamos em até 2 dias úteis." },
 ];
 
 export default function HowToBuyPage() {
