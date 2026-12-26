@@ -4,6 +4,7 @@ import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
+import { ShippingQuote } from "@/components/cart/ShippingQuote";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
 import { selectSubtotal, useCart, useMounted, type CartLine } from "@/lib/cart-store";
@@ -141,6 +142,7 @@ export function CartView() {
             <Price cents={subtotal} className="text-xl font-bold" />
           </div>
           <FreeShippingBar subtotal={subtotal} />
+          <ShippingQuote lines={lines} />
           <p className="text-sm text-muted">
             em até {site.promo.installments}x sem juros
             {subtotal > 0 && ` de ${formatPrice(Math.round(subtotal / site.promo.installments))}`}
@@ -158,7 +160,7 @@ export function CartView() {
           <Button href="/loja" variant="secondary" fullWidth>
             Continuar comprando
           </Button>
-          <p className="text-xs text-muted">Frete e prazo são combinados no WhatsApp.</p>
+          <p className="text-xs text-muted">O frete escolhido é confirmado com você no WhatsApp.</p>
         </div>
       </aside>
     </div>
