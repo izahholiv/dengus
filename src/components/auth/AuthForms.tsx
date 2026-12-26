@@ -59,6 +59,9 @@ export function SignUpForm() {
         minLength={8}
         hint="Pelo menos 8 caracteres."
       />
+      <p className="text-sm text-muted">
+        Usamos seus dados conforme a nossa <TextLink href="/privacidade">Política de privacidade</TextLink>.
+      </p>
       <SubmitButton pendingText="Criando conta…">Criar conta</SubmitButton>
       <p className="text-center text-[15px]">
         Já tem conta? <TextLink href="/entrar">Entrar</TextLink>

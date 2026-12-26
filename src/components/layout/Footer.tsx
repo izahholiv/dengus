@@ -9,6 +9,7 @@ const institutional = [
   { label: "Quem somos", href: "/sobre" },
   { label: "Como comprar", href: "/como-comprar" },
   { label: "Trocas e devoluções", href: "/trocas-e-devolucoes" },
+  { label: "Política de privacidade", href: "/privacidade" },
   { label: "Sua conta", href: "/conta" },
   { label: "Pedidos", href: "/conta" },
 ];

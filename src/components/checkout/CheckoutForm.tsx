@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Field, FormMessage } from "@/components/auth/FormParts";
@@ -365,6 +366,11 @@ export function CheckoutForm({ name, email }: { name: string; email: string }) {
           </Button>
           <p className="text-xs text-muted">
             Pix ou cartão em até {site.promo.installments}x, no ambiente seguro do Mercado Pago. Suas peças ficam reservadas por 30 minutos.
+            Veja como cuidamos dos seus dados na{" "}
+            <Link href="/privacidade" target="_blank" className="underline underline-offset-2 hover:text-brand">
+              Política de privacidade
+            </Link>
+            .
           </p>
         </div>
       </aside>
